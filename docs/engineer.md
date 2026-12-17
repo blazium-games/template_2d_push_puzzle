@@ -6,10 +6,12 @@ This is a starter, not a full game. The opener stays the main scene. The follow-
 
 ## Files
 
-- scenes/opener.tscn is the main scene. The layout lives here so the editor is not empty.
+- scenes/opener.tscn is the main scene. It holds the camera, the Art node with the crate and the knight, and the Hud.
 - scenes/board_two.tscn is the follow-on scene.
 - scripts/rules.gd holds the loop and the reject. Autowork tests this file. It does not need a window.
-- scripts/presenter.gd reads input and calls the rules. It looks up nodes in the scene.
+- scripts/presenter.gd reads input and calls the rules, then hands each result to the Art node.
+- scripts/board_art.gd draws the floor, the brick ring, the blockers, and the plate from rules.gd, and plays the slide, bump, undo rewind, and solve effects. It never changes a cell.
+- scripts/hud.gd draws the side panels, the notice line, the solve banner, the pause veil, and starts the music loop.
 - autoload/boot_guard.gd checks the input map, clamps volume to 0..1, and pauses on halt.
 - autoload/launch_events.gd sends session_start, boot_ok, first_input, session_end, and quit only after app_id and build_id are both set.
 - mcp/register.gd registers the game MCP tools.
@@ -21,7 +23,7 @@ This is a starter, not a full game. The opener stays the main scene. The follow-
 
 `try_pull()` returns rejected. Shoves stay. `scenes/board_two.tscn` still rejects a shove into a wall. After that, add a second crate the board can shove.
 
-Change the rule first, then the scene, then the presenter. Add an Autowork test for the new reject. Run the name check before you save a new declaration.
+Change the rule first, then the presenter, then board_art.gd if the new rule needs its own reaction. Add an Autowork test for the new reject. Run the name check before you save a new declaration.
 
 ## Editor MCP
 
